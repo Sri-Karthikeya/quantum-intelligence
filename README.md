@@ -7,7 +7,7 @@ The configured adapter is [`karthikeya1212/adaption_quantum_mutation_diagnosis_q
 ## Project links
 
 - **Hugging Face model repository:** [adaption_quantum_mutation_diagnosis_q](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q)
-- **Kaggle dataset page:** [Adaption Quantum Mutation Diagnosis — Quantum Prompt](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png)
+- **Kaggle dataset page:** [Adaption Quantum Mutation Diagnosis - Quantum Prompt](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png)
 
 The Kaggle link is provided as the dataset page associated with this project. Dataset availability does not by itself establish the adapter's license; see [source terms](research/SOURCES_AND_LICENSES.md) and the model repository's license metadata.
 
@@ -71,20 +71,3 @@ To run the API in a protected Hugging Face Docker Space while keeping the UI on 
 ## Licensing
 
 The root Apache-2.0 license covers original application code in this repository only. It does not grant rights to the adapter, base model, or training data. The adapter repository reports license metadata `other`; review its terms before redistribution. Source-specific data conditions are summarized in [research/source terms](research/SOURCES_AND_LICENSES.md).
-
-## GitHub
-
-This directory is a standalone project root and contains no dataset or model artifact. The local Git repository is on `main`, with no commit and no remote configured yet.
-
-Create a **new, empty** GitHub repository (do not initialize it with a README, license, or `.gitignore`), then run these commands in PowerShell from this project directory. Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub account and repository name:
-
-```powershell
-git status
-git add .
-git status
-git commit -m "Initial Quantum Intelligence project"
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
-```
-
-The second `git status` lets you review what will be committed. If Git reports that `origin` already exists, update it with `git remote set-url origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git`, then run `git push -u origin main`.
