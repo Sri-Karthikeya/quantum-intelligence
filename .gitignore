@@ -1,0 +1,46 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+coverage.xml
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+npm-debug.log*
+
+# Model weights, caches, and local datasets
+model_cache/
+cache/
+hf_cache/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+*.jsonl
+*.sqlite
+datasets/
+training_data/
+ready_to_train/
+
+# Editors / operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

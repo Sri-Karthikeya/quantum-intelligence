@@ -1,0 +1,9 @@
+-r requirements.txt
+
+# Install a PyTorch build suitable for the user's operating system and accelerator.
+torch>=2.6
+transformers>=5.25,<6
+peft>=0.18,<1
+accelerate>=1.2,<2
+pillow>=10,<13
+torchvision>=0.21
