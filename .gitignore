@@ -20,6 +20,7 @@ node_modules/
 .next/
 out/
 dist/
+*.tsbuildinfo
 npm-debug.log*
 
 # Model weights, caches, and local datasets
