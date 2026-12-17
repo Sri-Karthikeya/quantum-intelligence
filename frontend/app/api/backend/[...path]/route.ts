@@ -3,10 +3,33 @@ export const dynamic = "force-dynamic";
 
 type RouteContext = { params: Promise<{ path: string[] }> };
 
-function isLocalFrontendOrigin(origin: string): boolean {
+function isAllowedFrontendOrigin(origin: string): boolean {
   try {
     const url = new URL(origin);
-    return url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname);
+    if (url.origin !== origin || url.username || url.password || url.pathname !== "/" || url.search || url.hash) return false;
+
+    const isLoopback = url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname);
+    if (isLoopback) return true;
+
+    const configuredOrigins = (process.env.FRONTEND_ALLOWED_ORIGINS || "")
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean);
+
+    return configuredOrigins.some((configuredOrigin) => {
+      try {
+        const configuredUrl = new URL(configuredOrigin);
+        const isSecureOrigin = configuredUrl.protocol === "https:";
+        const isConfiguredLoopback = configuredUrl.protocol === "http:" &&
+          ["localhost", "127.0.0.1"].includes(configuredUrl.hostname);
+        return configuredUrl.origin === configuredOrigin &&
+          !configuredUrl.username && !configuredUrl.password &&
+          configuredUrl.pathname === "/" && !configuredUrl.search && !configuredUrl.hash &&
+          (isSecureOrigin || isConfiguredLoopback) && configuredUrl.origin === origin;
+      } catch {
+        return false;
+      }
+    });
   } catch {
     return false;
   }
@@ -14,7 +37,7 @@ function isLocalFrontendOrigin(origin: string): boolean {
 
 async function proxy(request: Request, context: RouteContext): Promise<Response> {
   const origin = request.headers.get("origin");
-  if ((origin && !isLocalFrontendOrigin(origin)) || request.headers.get("sec-fetch-site") === "cross-site") {
+  if ((origin && !isAllowedFrontendOrigin(origin)) || request.headers.get("sec-fetch-site") === "cross-site") {
     return Response.json({ detail: "Cross-origin requests are not allowed" }, { status: 403 });
   }
 

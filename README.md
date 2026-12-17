@@ -2,7 +2,7 @@
 
 I built Quantum Intelligence as a local chat app for quantum-computing questions. It has a Next.js interface and a FastAPI service. The service reads public model information without downloading weights; I choose **Load model** when I want it to fetch and load the model.
 
-The published adapter is [karthikeya1212/adaption_quantum_mutation_diagnosis_q](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). The project also links to my [Kaggle Quantum Prompt dataset page](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png). The app reads the adapter's base model and PEFT settings from its repository configuration. It does not silently switch to another model if loading fails.
+The published adapter is [karthikeya1212/adaption_quantum_mutation_diagnosis_q](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). The project also links to my [Kaggle Quantum Prompt dataset](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png); this is a dataset page, not a model artifact. The app reads the adapter's base model and PEFT settings from its repository configuration. It does not silently switch to another model if loading fails.
 
 ## How I got here
 
@@ -47,7 +47,7 @@ I have not included datasets, model checkpoints, caches, or credentials in this 
 
 ## Run it on my computer
 
-I use Python 3.11 or newer, Node.js 20.9 or newer, and npm. From the project root:
+I use Python 3.11, Node.js 20.9 or newer, and npm. The launch scripts create their environments with Python 3.11. From the project root:
 
 ```powershell
 .\scripts\start-local.ps1

@@ -6,6 +6,8 @@ I run the FastAPI backend in a Hugging Face Docker Space and leave the Next.js f
 
 I create a **Docker Space** under my Hugging Face account. The Space metadata is in [`backend/README.md`](../backend/README.md), and its image recipe is [`backend/Dockerfile`](../backend/Dockerfile). The service listens on port 7860.
 
+The Next.js server-side API proxy accepts local development origins and exact production origins listed in `FRONTEND_ALLOWED_ORIGINS`. I set that variable to comma-separated HTTPS origins such as `https://my-project.vercel.app`, without paths or wildcards. The proxy rejects other browser origins. The API bearer key remains server-side.
+
 Hugging Face currently lists CPU Basic at 2 vCPU and 16 GB RAM with no hourly compute charge; creating a Docker Space that runs on compute still requires an eligible paid plan. Its listed 1x L4 has 24 GB GPU memory and costs $0.80 per hour. Hardware availability and pricing can change, so I check the Space settings and the [current hardware table](https://huggingface.co/docs/hub/en/spaces-gpus) before selecting anything. CPU hardware can serve metadata, but it is not a practical target for inference with this 4B model.
 
 ## 2. Put the backend at the Space root
@@ -66,6 +68,8 @@ NEXT_PUBLIC_API_BASE_URL=/api/backend
 BACKEND_API_URL=https://<space-host>.hf.space
 BACKEND_API_KEY=<the-same-random-secret>
 ```
+
+For a production frontend deployment such as Vercel, I set these as server/environment variables in the frontend host and redeploy after changing them. I set `NEXT_PUBLIC_API_BASE_URL=/api/backend` and `FRONTEND_ALLOWED_ORIGINS` to the exact HTTPS origin assigned to the deployed frontend. I can list multiple exact origins separated by commas; I do not use `*`, wildcard subdomains, or origins containing paths. The same-origin frontend calls its Next.js proxy, which then calls the Space. This documents the proxy configuration; it is not a claim that I have deployed or tested the application on Vercel.
 
 I replace `<space-host>` with the exact host shown by Hugging Face. I do not add a `NEXT_PUBLIC_` prefix to `BACKEND_API_KEY`; I keep `.env.local` on my computer and do not commit it.
 

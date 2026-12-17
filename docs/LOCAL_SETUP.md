@@ -4,7 +4,7 @@ I start the frontend and API on my computer. The app can show model metadata wit
 
 ## What I need
 
-- Python 3.11 or newer
+- Python 3.11 (the launch scripts explicitly select Python 3.11)
 - Node.js 20.9 or newer and npm
 - Internet access to install dependencies and retrieve public Hugging Face metadata
 - For model inference: a compatible PyTorch build, disk space, RAM, and accelerator memory for the base model and adapter

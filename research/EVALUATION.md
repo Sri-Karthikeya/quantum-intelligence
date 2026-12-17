@@ -30,13 +30,13 @@ My saved Adaption leaderboard record lists an entry for Sri Karthikeya. I tried 
 | Leaderboard position | 54 | Adaption platform record; current position not reverified |
 | Task Win Rate | 65.2% | Adaption platform record; current value not reverified |
 | Domain Win Rate | 33% | Adaption platform record; current value not reverified |
-| Normalised Score | -0.65 | Adaption platform record; current value not reverified |
+| Normalised Score | -0.64 | Adaption platform record in the saved screenshot dated 2026-12-16; not freshly verified live |
 | Percentile | 22nd | Adaption platform record; current value not reverified |
 | Dataset size shown | 51.8K → 86.8K | Adaption platform record; displayed values are rounded and current values not reverified |
 | Alignment | No | Adaption platform record; current value not reverified |
 | Dataset labels shown | `quantum_mutation_diagnosis`, `quantum_prompt_templates` | Adaption platform record and model-card labels; I do not have a run manifest connecting these names to my local candidate files |
 
-The leaderboard's Task Win Rate, Domain Win Rate, Normalised Score, and percentile are separate platform metrics. I do not interpret 65.2% as factual accuracy across quantum questions, and I do not treat a negative normalised score as an accuracy percentage. The two published 33% figures are reported by different sources under different evaluation labels; without their full protocols, I do not assume they are the same experiment.
+The leaderboard values above are from my saved historical screenshot dated 2026-12-16, not a freshly verified live score. The leaderboard's Task Win Rate, Domain Win Rate, Normalised Score, and percentile are separate platform metrics. I do not interpret 65.2% as factual accuracy across quantum questions, and I do not treat a negative normalised score as an accuracy percentage. The two published 33% figures are reported by different sources under different evaluation labels; without their full protocols, I do not assume they are the same experiment.
 
 The model card reports 86,469 training rows. The Adaption snapshot displays 86.8K after adaptation. One value is an exact card claim and the other is a rounded leaderboard display. I cannot reconcile them without the run record and its row-count definition.
 
@@ -65,19 +65,9 @@ The public model card names two Adaption dataset labels and reports 86,469 rows.
 
 ## Independent evaluation status
 
-I have not independently scored the published adapter against Qwen3.5-4B. I did not load model weights or run inference while preparing this repository. The app's short generation check, when I choose **Load model**, only checks whether the processor, adapter, and runtime can generate text; it is not a quality benchmark.
+No independent evaluation has been performed. I have not independently scored the published adapter against Qwen3.5-4B. I did not load model weights or run inference while preparing this repository. The app's short generation check, when I choose **Load model**, only checks whether the processor, adapter, and runtime can generate text; it is not a quality benchmark.
 
-I have no independent accuracy, code-correctness, quantum-reasoning, or statistical-significance result to report. The model card does not provide enough information in the inspected evidence for me to reproduce its win rate. The leaderboard values above remain platform-reported values from my saved snapshot.
-
-## What I need before I can publish an independent result
-
-1. Freeze and record the exact adapter revision and base-model revision.
-2. Obtain the Adaption run record and full training manifest so I can check which collected records were used and whether the local evaluation candidates overlap the run.
-3. Define a fixed evaluation set, prompt format, generation settings, comparison baseline, and judging procedure before running either model.
-4. Report the number of examples, per-task results, failures, ties, and uncertainty alongside any win rate. Keep execution classification, source-grounded quantum QA, and code correctness as separate tasks.
-5. Run both models on the same examples, retain predictions and evaluator records, and publish the scripts and hashes needed to reproduce the result.
-
-These are future steps, not completed experiments. I will only add independent scores after I have run and recorded them.
+I have no independent accuracy, code-correctness, quantum-reasoning, or statistical-significance result to report. The model card does not provide enough information in the inspected evidence for me to reproduce its win rate. The leaderboard values above remain platform-reported values from my saved historical snapshot.
 
 ## Evidence labels and references
 

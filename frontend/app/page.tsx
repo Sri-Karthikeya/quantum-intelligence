@@ -213,7 +213,7 @@ export default function Home() {
 
     <section className="main-panel">
       <header className="topbar"><div className="top-left"><span className="top-title">Assistant</span><span className="slash">/</span><span className="muted">New conversation</span></div>
-        <div className="top-right"><button className="connection" onClick={() => setDetailsOpen(true)}>{status.status === "offline" ? <WifiOff size={14}/> : <Wifi size={14}/>} {status.status === "offline" ? "API offline" : "Local API"}</button><button className="help" title="Model details and verification" onClick={() => setDetailsOpen(true)}><CircleHelp size={18}/></button></div>
+        <div className="top-right"><button className="connection" onClick={() => setDetailsOpen(true)}>{status.status === "offline" ? <WifiOff size={14}/> : <Wifi size={14}/>} {status.status === "offline" ? "API offline" : status.status === "checking" ? "Checking API" : "Backend connected"}</button><button className="help" title="Model details and verification" onClick={() => setDetailsOpen(true)}><CircleHelp size={18}/></button></div>
       </header>
       <div className="conversation" ref={listRef}>
         {messages.length === 0 ? <div className="welcome"><div className="hero-icon"><Atom size={29}/></div>

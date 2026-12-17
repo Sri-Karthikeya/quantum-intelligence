@@ -12,3 +12,5 @@ I reviewed ten quantum-data sources and kept their source-specific conditions in
 - Other sources may require attribution, notices, citations, or third-party review even where a permissive license was identified.
 
 I have not copied training rows, source archives, model checkpoints, or model caches into this application repository. The source register records what I checked; it is not a license grant or approval for a particular use. Before using data or adapter weights, I check the exact source terms and the intended use.
+
+If you have evidence of a licensing or attribution concern involving material or a model distribution linked here, please [open an issue](https://github.com/Sri-Karthikeya/quantum-intelligence/issues) with the affected material, source URL, applicable license, and supporting evidence. I will investigate substantiated concerns and remove affected material or stop/remove affected model distributions when necessary. Removing material does not undo prior use or resolve any rights violation that may already have occurred.
