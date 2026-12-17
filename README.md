@@ -2,7 +2,7 @@
 
 I built Quantum Intelligence as a local chat app for quantum-computing questions. It has a Next.js interface and a FastAPI service. The service reads public model information without downloading weights; I choose **Load model** when I want it to fetch and load the model.
 
-The published adapter is [karthikeya1212/Quantum-Intelligence](https://huggingface.co/karthikeya1212/Quantum-Intelligence). The project also links to my [Kaggle Quantum Prompt dataset](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png); this is a dataset page, not a model artifact. The app reads the adapter's base model and PEFT settings from its repository configuration. It does not silently switch to another model if loading fails.
+The published adapter is [karthikeya1212/Quantum-Intelligence](https://huggingface.co/karthikeya1212/Quantum-Intelligence). My [Kaggle Quantum Intelligence model page](https://www.kaggle.com/models/pallasrikarthikeya/quantum-intelligence) is also available. The app reads the adapter's base model and PEFT settings from its repository configuration. It does not silently switch to another model if loading fails.
 
 ## How I got here
 
