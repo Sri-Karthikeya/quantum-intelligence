@@ -74,8 +74,8 @@ export default function Home() {
       setMetadata(await response.json());
     } catch (error) {
       setMetadata({ source: "unavailable", retrieval_error: error instanceof Error ? error.message : "Metadata request failed",
-        repository: "karthikeya1212/adaption_quantum_mutation_diagnosis_q",
-        repository_url: "https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q" });
+        repository: "karthikeya1212/Quantum-Intelligence",
+        repository_url: "https://huggingface.co/karthikeya1212/Quantum-Intelligence" });
     }
   }, []);
   useEffect(() => {
@@ -247,7 +247,7 @@ export default function Home() {
         <header className="details-header"><div><span className="eyebrow">MODEL INSPECTOR</span><h2 id="details-title">Model information</h2></div><button className="close-button" onClick={() => setDetailsOpen(false)} aria-label="Close"><X size={18}/></button></header>
         <div className="details-scroll">
           <div className={`source-badge ${metadata?.source === "live" ? "verified" : "pending"}`}><span className="dot"></span>{sourceLabel}</div>
-          <section className="info-section"><h3>Repository</h3><InfoRow label="Model name" value={metadata?.model_name || metadata?.repository?.split("/").at(-1) || "Not retrieved"}/><a className="repo-link" href={metadata?.repository_url || "https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q"} target="_blank" rel="noreferrer">{metadata?.repository || "karthikeya1212/adaption_quantum_mutation_diagnosis_q"} ↗</a>
+          <section className="info-section"><h3>Repository</h3><InfoRow label="Model name" value={metadata?.model_name || metadata?.repository?.split("/").at(-1) || "Not retrieved"}/><a className="repo-link" href={metadata?.repository_url || "https://huggingface.co/karthikeya1212/Quantum-Intelligence"} target="_blank" rel="noreferrer">{metadata?.repository || "karthikeya1212/Quantum-Intelligence"} ↗</a>
             <InfoRow label="Repository revision" value={metadata?.revision || "Not retrieved"}/><InfoRow label="Last modified" value={metadata?.last_modified || "Not retrieved"}/>
             <InfoRow label="Repository license metadata" value={`${String(repoLicense)} · license terms not independently cleared`}/>
             <InfoRow label="Repository architecture" value={String(architecture || "Not retrieved")}/>

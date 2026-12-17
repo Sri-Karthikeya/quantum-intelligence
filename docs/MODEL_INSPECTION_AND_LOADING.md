@@ -1,6 +1,6 @@
 # How I inspect and load the model
 
-I use the public [Quantum Intelligence adapter repository](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). I inspected its model card, adapter configuration, repository config, base config, file list, and revision at adapter commit [`50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82). I could not refresh the Hugging Face page through the available live route on 2026-12-17, so I distinguish that recorded snapshot from current live metadata.
+I use the public [Quantum Intelligence adapter repository](https://huggingface.co/karthikeya1212/Quantum-Intelligence). I inspected its model card, adapter configuration, repository config, base config, file list, and revision at adapter commit [`50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`](https://huggingface.co/karthikeya1212/Quantum-Intelligence/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82). I could not refresh the Hugging Face page through the available live route on 2026-12-17, so I distinguish that recorded snapshot from current live metadata.
 
 ## What I read from the inspected snapshot
 

@@ -6,7 +6,7 @@ I use this page to separate the results published by the model owner and Adaptio
 
 | Item | Base model | Published adapter |
 |---|---|---|
-| Model | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) | [Quantum Intelligence adapter](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q) |
+| Model | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) | [Quantum Intelligence adapter](https://huggingface.co/karthikeya1212/Quantum-Intelligence) |
 | Architecture | Qwen3.5-4B | Qwen3.5-4B with a LoRA adapter |
 | Training | Original pretrained checkpoint | SFT, as stated by the model owner |
 | Adapter type | None | PEFT LoRA; the repository is an adapter, not a standalone merged 4B model |
@@ -19,7 +19,7 @@ The model card at the inspected adapter snapshot reports a **33% science win rat
 |---|---|---:|---|
 | Public model card published by model owner | Science win rate | 33% | This is a model-owner-reported comparative win rate. It is not 33% accuracy and I have not independently reproduced it. |
 
-I previously inspected the public card and repository files at adapter revision [`50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82). On 2026-12-17 I could not refresh the card through the available live retrieval route. I therefore identify 33% as a claim from the inspected published snapshot, not a fresh live check made while editing this page.
+I previously inspected the public card and repository files at adapter revision [`50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`](https://huggingface.co/karthikeya1212/Quantum-Intelligence/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82). On 2026-12-17 I could not refresh the card through the available live retrieval route. I therefore identify 33% as a claim from the inspected published snapshot, not a fresh live check made while editing this page.
 
 ## Adaption leaderboard record
 
@@ -77,4 +77,4 @@ I have no independent accuracy, code-correctness, quantum-reasoning, or statisti
 - **Derived calculation** — I calculated the value from published or locally checked counts.
 - **Not independently verified** — I do not have an independent experiment, complete training manifest, or evidence sufficient to reproduce the claim.
 
-References: [adapter card](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q), [inspected adapter revision](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82), [Qwen3.5-4B base model](https://huggingface.co/Qwen/Qwen3.5-4B), [Adaption AutoScientist leaderboard](https://adaptionlabs.ai/auto-scientist-leaderboard?domain=technology&q=karthikeya).
+References: [adapter card](https://huggingface.co/karthikeya1212/Quantum-Intelligence), [inspected adapter revision](https://huggingface.co/karthikeya1212/Quantum-Intelligence/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82), [Qwen3.5-4B base model](https://huggingface.co/Qwen/Qwen3.5-4B), [Adaption AutoScientist leaderboard](https://adaptionlabs.ai/auto-scientist-leaderboard?domain=technology&q=karthikeya).

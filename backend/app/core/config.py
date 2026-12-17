@@ -23,7 +23,7 @@ class Settings(BaseSettings):
         default="development", validation_alias="APP_ENV"
     )
     adapter_repo_id: str = Field(
-        default="karthikeya1212/adaption_quantum_mutation_diagnosis_q",
+        default="karthikeya1212/Quantum-Intelligence",
         validation_alias="HF_MODEL_REPO",
     )
     adapter_revision: str = Field(default="main", validation_alias="HF_MODEL_REVISION")

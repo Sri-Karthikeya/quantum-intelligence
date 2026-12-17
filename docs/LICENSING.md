@@ -2,7 +2,7 @@
 
 I use the root Apache-2.0 license for the original application code in this repository. That license does not grant rights to the Qwen base model, my LoRA adapter, or any collected dataset.
 
-The [Hugging Face adapter repository](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q) reports the license metadata value `other`. I do not interpret that value as a separate Apache, MIT, or other license grant. I review the model card and repository terms before redistributing the adapter.
+The [Hugging Face adapter repository](https://huggingface.co/karthikeya1212/Quantum-Intelligence) reports the license metadata value `other`. I do not interpret that value as a separate Apache, MIT, or other license grant. I review the model card and repository terms before redistributing the adapter.
 
 I reviewed ten quantum-data sources and kept their source-specific conditions in [my source register](../research/SOURCES_AND_LICENSES.md). The important limits are:
 

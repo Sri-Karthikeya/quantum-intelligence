@@ -15,7 +15,7 @@ I started by collecting ten sources of quantum-computing data and examples. I th
 
 ## What I know about the published training run
 
-The [Hugging Face model repository](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q) identifies `Qwen/Qwen3.5-4B` as the base model and describes a LoRA SFT run. Its card lists the datasets `quantum_mutation_diagnosis` and `quantum_prompt_templates`. The available published details are summarized below; the full evaluation record is in [my evaluation notes](EVALUATION.md).
+The [Hugging Face model repository](https://huggingface.co/karthikeya1212/Quantum-Intelligence) identifies `Qwen/Qwen3.5-4B` as the base model and describes a LoRA SFT run. Its card lists the datasets `quantum_mutation_diagnosis` and `quantum_prompt_templates`. The available published details are summarized below; the full evaluation record is in [my evaluation notes](EVALUATION.md).
 
 | Field | Value reported by the model owner |
 |---|---|
