@@ -7,8 +7,8 @@ sdk: docker
 app_port: 7860
 ---
 
-# Quantum Intelligence API Space
+# Quantum Intelligence API
 
-This folder is the root of the Docker Space repository. It serves the FastAPI API on port 7860. Set `APP_ENV=production` and add `API_BEARER_TOKEN` as a Space secret before starting it. The `/health` endpoint is public for health checks; all other routes require the bearer token.
+I run the FastAPI service in this Docker Space on port 7860. In Space settings I set `APP_ENV=production` and add `API_BEARER_TOKEN` as a secret. `/health` stays public for health checks; every other route requires the bearer token.
 
-The Docker image installs the project's model-loading dependencies. Loading the 4B base model and adapter happens only after an authenticated `POST /v1/model/load`. A GPU Space with sufficient memory is needed for practical inference. No model weights are bundled in this repository.
+The Docker image installs the model-loading dependencies. It does not bundle or download model weights at build time. The base model and adapter are fetched only after an authenticated `POST /v1/model/load`. For practical inference, I need a GPU Space with enough memory for the 4B base model as well as the adapter.

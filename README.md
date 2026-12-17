@@ -1,73 +1,74 @@
 # Quantum Intelligence
 
-Quantum Intelligence is an experimental, locally run chat app for quantum-computing questions. The project contains a Next.js interface and a small FastAPI service. The service retrieves public model metadata without fetching weights, and loads the model only after an explicit **Load model** action.
+I built Quantum Intelligence as a local chat app for quantum-computing questions. It has a Next.js interface and a FastAPI service. The service reads public model information without downloading weights; I choose **Load model** when I want it to fetch and load the model.
 
-The configured adapter is [`karthikeya1212/adaption_quantum_mutation_diagnosis_q`](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). The app reads its base model and PEFT configuration from `adapter_config.json`; it does not substitute a different model when an architecture or dependency check fails.
+The published adapter is [karthikeya1212/adaption_quantum_mutation_diagnosis_q](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). The project also links to my [Kaggle Quantum Prompt dataset page](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png). The app reads the adapter's base model and PEFT settings from its repository configuration. It does not silently switch to another model if loading fails.
 
-## Project links
+## How I got here
 
-- **Hugging Face model repository:** [adaption_quantum_mutation_diagnosis_q](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q)
-- **Kaggle dataset page:** [Adaption Quantum Mutation Diagnosis - Quantum Prompt](https://www.kaggle.com/datasets/pallasrikarthikeya/adaption-quantum-mutation-diagnosis-quantum-prompt?select=kaggle-dataset-cover.png)
+I collected and reviewed ten quantum-data sources, then separated material by what I could support with local source and license evidence. I made three distinct Adaption candidate sets so that generated completions, direct SFT examples, and PQID quality improvement would not be mixed together.
 
-The Kaggle link is provided as the dataset page associated with this project. Dataset availability does not by itself establish the adapter's license; see [source terms](research/SOURCES_AND_LICENSES.md) and the model repository's license metadata.
+| Prepared set | Rows | How I intend to use it | What the count means |
+|---|---:|---|---|
+| Source-context prompts | 1,824 | Generate completions with Adaption Adaptive Data | Prompts and contexts only; generated answers still need review. |
+| Kaggle execution examples | 800 | Direct SFT candidate data | Original labels and measurements retained: `0 = stable` (121 rows), `1 = crashed` (679 rows). |
+| PQID examples | 66,693 | Adaption Improve Data Quality | License-selected prompt/completion/context candidates. All remain `review_required`; this is not SFT approval. |
+| Kept-aside evaluation candidates | 84,440 | Possible future evaluation | Not included in these three Adaption candidate files. I do not have the published run's training manifest to prove whether it used any of these records. |
 
-## Verified repository details
+I kept source records, notices, attribution, and review data outside this public app repository. The local validation report covered 20 JSONL files and 222,544 rows across those files; that is an artifact total, not a count of unique examples. All 20 parsed, and the report found no exact duplicate records within any one file. See [how I prepared the data](research/DATA_PREPARATION.md) and [how I reviewed the ten sources](research/SOURCES_AND_LICENSES.md) for the decisions and counts.
 
-The public repository was inspected through Hugging Face's model API and raw files. The adapter snapshot checked was `50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`.
+I used Adaption AutoScientist for the run that produced the published adapter. Its public model card reports SFT on 86,469 rows and lists `quantum_mutation_diagnosis` and `quantum_prompt_templates` as the training datasets. The local candidate files above are separate; I do not have a manifest connecting them to the published run. I explain that distinction in [my research and training notes](research/RESEARCH_AND_TRAINING.md).
 
-- Base model: `Qwen/Qwen3.5-4B`
-- Adapter: PEFT LoRA, `CAUSAL_LM`; rank 32, alpha 64, dropout 0
-- Declared architecture: `Qwen3_5ForConditionalGeneration` (`model_type: qwen3_5`), with vision configuration
-- Training figures stated by the model card: SFT, 3 epochs, learning rate 0.0003, 86,469 rows from `quantum_mutation_diagnosis & quantum_prompt_templates`
-- Training precision stated by the card: BF16 mixed precision; saved adapter weights are FP32
-- Adapter file: `adapter_model.safetensors`, 169,907,160 bytes (about 170 MB)
-- Hub license metadata: `other`; no separate adapter license is inferred
-- The card reports a 33% science win rate. This is a publisher claim, not an independently reproduced or guaranteed result.
+## Model and published evaluation
 
-These repository and model-card details are not runtime inference verification. The configured model is experimental research software, not a clinically validated diagnostic system.
+| Item | Published or checked information |
+|---|---|
+| Base model | `Qwen/Qwen3.5-4B` |
+| Adapter | PEFT LoRA, rank 32, alpha 64, dropout 0 |
+| Training method | SFT; 3 epochs; learning rate 0.0003, as stated on the model card |
+| Training rows | 86,469, as stated on the model card |
+| Adapter file | `adapter_model.safetensors`, 169,907,160 bytes; saved adapter weights are FP32 |
+| Repository license metadata | `other`; I do not infer a separate adapter license from that value |
+| Model-card evaluation claim | 33% science win rate; this is a comparative result reported by the model owner, not 33% accuracy |
 
-## Status and checks
+My [evaluation notes](research/EVALUATION.md) separate the model card's claims, the Adaption figures in my saved leaderboard snapshot, locally checked data counts, and results I have not independently reproduced. The adapter is experimental research software. It is not a clinically validated diagnostic system.
 
-- Metadata inspection was verified against the public Hub: the repository card, adapter config, repository config, base config, file list, revision, and metadata-only file sizes were retrieved without fetching model weights.
-- On metadata retrieval failure, the API returns the actual error and uses a last-successful metadata cache when present. Without a cache it marks owner-supplied fallback values as unverified.
-- On **Load model**, the service checks the installed Transformers multimodal mapping and PEFT task mapping, loads the declared architecture and processor, attaches the adapter, enters evaluation mode, and runs a short real inference check before reporting `ready`.
-- No model weights were downloaded, the API was not started, and no inference was run while preparing this repository. The host's installed model libraries, hardware compatibility, and runtime memory use therefore remain unverified.
-- Backend validation: 10 tests passed and 1 opt-in test was skipped. The skipped test downloads model weights and runs inference. The tests cover live metadata retrieval, configuration parsing, architecture selection, memory estimates, and failure behavior. See [model inspection and loading](docs/MODEL_INSPECTION_AND_LOADING.md) for runtime limitations.
-
-## Project layout
+## What is in this repository
 
 ```text
-backend/       Local FastAPI service, Hub inspection, lazy model loading
+backend/       FastAPI service, model metadata inspection, lazy adapter loading
 frontend/      Next.js chat and model information panel
-docs/          Local setup, API, model loading, licensing and hosting notes
-research/      Data provenance, source terms and evaluation status
+docs/          Local setup, API, model loading, licensing, and Space instructions
+research/      My data-preparation, source-review, training, and evaluation notes
 scripts/       Local development launchers
 ```
 
-Prepared datasets, model checkpoints, caches, secrets, and evaluation data are excluded. PQID content remains a quality-improvement candidate, not SFT-approved. Source-specific usage conditions are summarized in [research/source terms](research/SOURCES_AND_LICENSES.md).
+I have not included datasets, model checkpoints, caches, or credentials in this repository. The root Apache-2.0 license covers my original application code only; it does not license the model, its base model, or collected datasets. See [licensing and attribution](docs/LICENSING.md).
 
-## Run locally
+## Run it on my computer
 
-Requirements: Python 3.11+, Node.js 20.9+, and npm. The standard launcher installs the small API and UI dependencies; it does not install PyTorch or fetch model weights.
-
-PowerShell:
+I use Python 3.11 or newer, Node.js 20.9 or newer, and npm. From the project root:
 
 ```powershell
 .\scripts\start-local.ps1
 ```
 
-macOS/Linux:
+On macOS or Linux:
 
 ```bash
 bash ./scripts/start-local.sh
 ```
 
-The UI is served at `http://localhost:3000`; the API is at `http://localhost:8000`. To load the adapter, first install a PyTorch build suitable for your machine, then install `backend/requirements-model.txt`. Open **Model information** and choose **Load model weights**. The service reports file sizes and available runtime memory when it can retrieve them. The base model requires substantially more storage and memory than the adapter file alone.
+The app opens at `http://localhost:3000`; the API listens at `http://localhost:8000`. The launcher installs the small API and UI dependencies. It does not install PyTorch or download model weights. To load the model, I first install a PyTorch build for my machine and then install `backend/requirements-model.txt`. I open **Model information** and choose **Load model weights**. The full Qwen base model needs substantially more storage and memory than the adapter file alone.
 
-See [local setup](docs/LOCAL_SETUP.md), [API reference](docs/API.md), and [model inspection and loading](docs/MODEL_INSPECTION_AND_LOADING.md).
+I keep the API and frontend setup in [local setup](docs/LOCAL_SETUP.md), the route list in [API reference](docs/API.md), and the model-loading details in [model inspection and loading](docs/MODEL_INSPECTION_AND_LOADING.md). To host the API in a Docker Space while keeping the frontend local, I follow [the Space guide](docs/DEPLOYMENT.md).
 
-To run the API in a protected Hugging Face Docker Space while keeping the UI on your computer, follow [the Space deployment guide](docs/DEPLOYMENT.md). The guide keeps the API key server-side in the local Next.js proxy.
+## Development history
 
-## Licensing
+1. I collected ten quantum-data sources and recorded their provenance and license evidence.
+2. I reviewed the material and held out sources whose corpus terms were unresolved, including the prepared MQT Bench and QASMBench circuit examples.
+3. I kept context-only prompts, completed Kaggle examples, PQID quality candidates, and evaluation candidates in separate groups.
+4. I prepared the three Adaption candidate sets and checked their structure and counts. I did not treat the PQID review status as approval for SFT.
+5. I used Adaption for the published model run recorded on the Hugging Face card, then built this app to inspect that adapter and load it only on request. My local source audit does not establish that every candidate set was used in that run.
 
-The root Apache-2.0 license covers original application code in this repository only. It does not grant rights to the adapter, base model, or training data. The adapter repository reports license metadata `other`; review its terms before redistribution. Source-specific data conditions are summarized in [research/source terms](research/SOURCES_AND_LICENSES.md).
+The detailed chronology, evidence labels, and evaluation limits are in [research and training](research/RESEARCH_AND_TRAINING.md) and [evaluation](research/EVALUATION.md).

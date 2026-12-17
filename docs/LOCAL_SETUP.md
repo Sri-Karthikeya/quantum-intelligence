@@ -1,31 +1,35 @@
-# Local setup
+# Run Quantum Intelligence locally
 
-The API and UI can start without PyTorch or model weights. Model metadata inspection uses the Hugging Face Hub API and caches only the model card, JSON configs, and repository metadata in `backend/model_cache/` (or `MODEL_CACHE_DIR`). Model weights are first requested only after a user presses **Load model weights**.
+I start the frontend and API on my computer. The app can show model metadata without PyTorch or model weights. It requests weights only after I choose **Load model weights**.
 
-## Requirements
+## What I need
 
 - Python 3.11 or newer
 - Node.js 20.9 or newer and npm
-- Internet access for first-time app dependency installation and live Hugging Face metadata
-- Additional RAM, accelerator memory, disk space, and a platform-matched PyTorch installation to load the base model and adapter
+- Internet access to install dependencies and retrieve public Hugging Face metadata
+- For model inference: a compatible PyTorch build, disk space, RAM, and accelerator memory for the base model and adapter
 
-## One-command local run
+## Start the app
 
-From the project root:
+From the project root, I run:
 
 ```powershell
 .\scripts\start-local.ps1
 ```
 
+On macOS or Linux, I run:
+
 ```bash
 bash ./scripts/start-local.sh
 ```
 
-This creates a Python virtual environment, installs only `backend/requirements.txt`, installs frontend packages, starts the API on loopback port 8000, and runs the UI on loopback port 3000. It does not install PyTorch, download model weights, or expose the service on a public interface. Stop the UI with Ctrl+C; the launcher stops its API process.
+The launcher creates a local Python virtual environment, installs `backend/requirements.txt` and the frontend packages, starts the API on `127.0.0.1:8000`, and starts the UI on `127.0.0.1:3000`. It does not install PyTorch or fetch model weights. I stop the UI with Ctrl+C; the launcher also stops its API process.
 
-## Install model-loading packages
+I open `http://localhost:3000` in my browser. The API listens at `http://localhost:8000`.
 
-First select a PyTorch wheel that matches the operating system and CUDA/CPU/Apple setup. Then, from the project root:
+## Install packages for model loading
+
+I first select a PyTorch build that matches my operating system and CPU/GPU setup. From the project root, I install the model dependencies into the local environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements-model.txt
@@ -35,20 +39,22 @@ First select a PyTorch wheel that matches the operating system and CUDA/CPU/Appl
 .venv/bin/python -m pip install -r backend/requirements-model.txt
 ```
 
-The file includes Transformers, PEFT, Accelerate, Pillow, and torchvision. PyTorch builds and accelerator wheels are platform-specific; follow the official [PyTorch install selector](https://pytorch.org/get-started/locally/). The model loader refuses non-safetensors adapter weights and does not quantize or silently replace the model.
+The requirements file includes Transformers, PEFT, Accelerate, Pillow, and torchvision. I choose the matching PyTorch package from the official [PyTorch install selector](https://pytorch.org/get-started/locally/). The loader requires safetensors and does not quantize or substitute another model.
 
-After installation, start the app and choose **Load model weights** in the UI. The loader checks repository configs, installed Transformers architecture mappings, memory estimates, processor/tokenizer behavior, PEFT attachment, and a short inference prompt. `ready` is reported only after the inference check succeeds.
+After installation, I start the app and choose **Load model weights** in the UI. The API reads the repository configuration, checks the installed Transformers architecture mapping and available memory, loads the processor and tokenizer, attaches the adapter, and runs a short generation check. It reports `ready` only when that check succeeds. This is a runtime smoke check, not a quality benchmark.
 
 ## Configuration
 
-Copy `backend/.env.example` to `backend/.env` only if you need custom values. The app defaults to the supplied public repository. Leave `HF_BASE_MODEL` blank: the loader reads `base_model_name_or_path` from `adapter_config.json`. `HF_TOKEN` is only for private or gated repositories; never put it in the frontend or commit a populated `.env`.
+I copy `backend/.env.example` to `backend/.env` only if I need custom API values. The app uses the public adapter by default. I leave `HF_BASE_MODEL` blank so the loader reads `base_model_name_or_path` from `adapter_config.json`. I use `HF_TOKEN` only for a private or gated repository; I never put it in frontend variables or commit it.
 
-Frontend API address can be changed by copying `frontend/.env.example` to `frontend/.env.local` and setting `NEXT_PUBLIC_API_BASE_URL`. The development API has no authentication and should stay on loopback. For a remote production API, use the protected proxy setup in [deployment](DEPLOYMENT.md); production requires an API bearer secret.
+If I need to change the frontend API address, I copy `frontend/.env.example` to `frontend/.env.local` and set `NEXT_PUBLIC_API_BASE_URL`. The local API has no authentication, so I keep it on loopback. For a remote API, I use the protected server-side proxy described in [deployment](DEPLOYMENT.md); production requires an API bearer secret.
 
 ## Troubleshooting
 
-- **Hub metadata cannot be fetched:** the model panel displays the actual error and uses the last successful local metadata cache if one exists. The app does not claim that a connector or network error means the Hub repository is gone.
-- **Architecture mapping missing:** install a Transformers release whose `AutoModelForMultimodalLM` mapping supports the base model's architecture; then retry. The loader never substitutes a causal-only model class.
-- **Processor or PEFT failure:** read the displayed traceback summary; processor parsing and a small generation check must succeed before the model becomes ready.
-- **Insufficient memory:** inspect the repository checkpoint-size estimate and the runtime memory panel. The estimate is approximate. Free RAM/VRAM or use more capable hardware; loading an adapter does not remove the base model's memory requirement.
-- **Cancel model load:** cancellation is checked between load phases. A Hub download or Transformers `from_pretrained` operation already in progress may finish before cancellation takes effect.
+- **Hugging Face metadata cannot be fetched:** I check the network and read the actual error in the model panel. If a successful cache exists, the app can show it; a connection error does not mean the model repository is gone.
+- **Transformers does not support the architecture:** I install a release whose `AutoModelForMultimodalLM` mapping includes the declared architecture, then try again. The loader does not fall back to a causal-only class.
+- **Processor or PEFT setup fails:** I read the displayed error. The processor, adapter attachment, and short generation check must succeed before the API reports `ready`.
+- **Memory is insufficient:** I compare the runtime memory display with the approximate checkpoint estimate and free RAM/VRAM or select larger hardware. The adapter still needs the 4B base model in memory.
+- **I cancel a load:** cancellation is checked between load phases. An active Hugging Face download or `from_pretrained` operation may finish before cancellation takes effect.
+
+For request paths and authentication, I use the [API reference](API.md). For the model configuration and loader sequence, I use [model inspection and loading](MODEL_INSPECTION_AND_LOADING.md).

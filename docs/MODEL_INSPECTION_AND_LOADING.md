@@ -1,41 +1,44 @@
-# Model inspection and loading
+# How I inspect and load the model
 
-## Repository inspection
+I use the public [Quantum Intelligence adapter repository](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). I inspected its model card, adapter configuration, repository config, base config, file list, and revision at adapter commit [`50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q/tree/50c0ab4b2fc0b63cafd8b3106154a44cb2172e82). I could not refresh the Hugging Face page through the available live route on 2026-12-17, so I distinguish that recorded snapshot from current live metadata.
 
-The public adapter repository is [`karthikeya1212/adaption_quantum_mutation_diagnosis_q`](https://huggingface.co/karthikeya1212/adaption_quantum_mutation_diagnosis_q). The metadata/API and repository files were retrieved successfully at adapter commit `50c0ab4b2fc0b63cafd8b3106154a44cb2172e82`. An earlier browser/network route returned connection errors; those errors did not mean the repository was unavailable. Inspection later succeeded through Hugging Face's public model API and raw repository files.
+## What I read from the inspected snapshot
 
-Values read from the repository snapshot:
+| Evidence | Value |
+|---|---|
+| `adapter_config.json` | Base model `Qwen/Qwen3.5-4B`; PEFT type `LORA`; task `CAUSAL_LM`; rank 32; alpha 64; dropout 0 |
+| Adapter repository `config.json` | `model_type: qwen3_5`; architecture `Qwen3_5ForConditionalGeneration` |
+| Base model config | `Qwen3_5ForConditionalGeneration`, with vision configuration and a video token ID |
+| Processor and tokenizer | Files are published by the base repository |
+| Adapter weights | `adapter_model.safetensors`, 169,907,160 bytes; the card states FP32 saved weights and BF16 mixed-precision training |
+| Training details on the card | SFT, 3 epochs, learning rate 0.0003, 86,469 rows, dataset labels `quantum_mutation_diagnosis` and `quantum_prompt_templates` |
+| Model-card evaluation claim | 33% science win rate; this is the owner's comparative metric, not an accuracy score |
+| Hub license metadata | `other`; I do not infer a separate adapter license from this field |
 
-- `adapter_config.json`: base `Qwen/Qwen3.5-4B`; `peft_type=LORA`; `task_type=CAUSAL_LM`; `r=32`; `lora_alpha=64`; `lora_dropout=0`; seven target modules; 251 excluded module paths, all under visual modules.
-- Adapter repository `config.json`: `model_type=qwen3_5`; architecture `Qwen3_5ForConditionalGeneration`.
-- Base config: architecture `Qwen3_5ForConditionalGeneration`, with vision configuration and a video token ID. The base repository also publishes processor and tokenizer files.
-- Adapter weight: `adapter_model.safetensors`, 169,907,160 bytes. The model card states the saved adapter is FP32 and the training used BF16 mixed precision. The adapter is not described as quantized.
-- Model card claims: SFT, 3 epochs, learning rate 0.0003, and 86,469 rows from `quantum_mutation_diagnosis & quantum_prompt_templates`.
-- Hub license metadata: `other`. The project does not treat that metadata as an independent Apache, MIT, or other license grant.
-- Model card evaluation claim: 33% science win rate. The task set, sample count, judging procedure, baseline, and independent reproduction were not established here; this value is not guaranteed performance.
+I treat training and evaluation details as claims published by the model owner. The card and adapter configuration are evidence of what the repository stated at the inspected revision; they do not prove that I reproduced the training or evaluation.
 
-The app fetches the current card, configuration JSON, file listing, and commit IDs dynamically. If retrieval fails, it displays the actual error and uses a last-successful metadata cache if available; otherwise, any owner-provided fallback is explicitly labeled unverified. Metadata inspection uses small text/JSON files and metadata-only file-size requests. It does not fetch weights.
+## Metadata without downloading weights
 
-## Runtime loader checks
+When I open model information in the app, the service retrieves the model card, adapter configuration, model configuration, base-model configuration, file list, revision IDs, and metadata-only file sizes. It does not fetch the adapter or base-model weights for this screen. If the request fails, the UI shows the actual error and uses a last successful metadata cache if one exists. Without a cache, owner-provided fallback values are marked unverified.
 
-Model weights are fetched only by the explicit `POST /v1/model/load` action, which is connected to the existing **Load model** buttons.
+## What happens when I choose **Load model**
 
-1. Read the adapter config and obtain `base_model_name_or_path`; reject missing or conflicting base IDs.
-2. Read the adapter and base repository configs at pinned revisions; fail if their declared model types or architectures conflict.
-3. Confirm the safetensors adapter file is listed and the installed PEFT runtime exposes its `CAUSAL_LM` wrapper mapping.
-4. Load the base `AutoConfig` without loading its weights. Inspect the installed Transformers `AutoModelForMultimodalLM` mapping for that config and require it to include the declared `Qwen3_5ForConditionalGeneration` architecture with text generation support.
-5. Check available host/accelerator memory against an approximate checkpoint-based estimate when file sizes are available.
-6. Load the mapped full multimodal architecture, then its `AutoProcessor` and tokenizer, attach the adapter with PEFT, and set evaluation mode.
-7. Run a short real text generation check. The API reports `ready` only if that check returns non-empty output.
+The service starts loading only after the explicit load request. It follows this sequence:
 
-The loading path uses `AutoModelForMultimodalLM`, not `AutoModelForCausalLM`. The current [Qwen3.5 Transformers guide](https://huggingface.co/docs/transformers/main/model_doc/qwen3_5) distinguishes the text-only `Qwen3_5ForCausalLM` from the full `Qwen3_5ForConditionalGeneration` architecture used with a processor for multimodal inputs. The installed Transformers mapping is checked at runtime against the retrieved config. The [PEFT model API](https://huggingface.co/docs/peft/main/package_reference/peft_model) documents loading an adapter onto an already initialized base model; this project checks the installed PEFT mapping before the actual adapter attachment.
+1. Read `base_model_name_or_path` from `adapter_config.json`; reject a missing or conflicting base-model ID.
+2. Read adapter and base repository configs at their inspected revisions; reject conflicting model types or architectures.
+3. Confirm that the adapter repository contains `adapter_model.safetensors` and that the installed PEFT version exposes the `CAUSAL_LM` wrapper.
+4. Load the base `AutoConfig` without its weights. Check the installed Transformers `AutoModelForMultimodalLM` mapping for the declared architecture.
+5. Compare available host and accelerator memory with an approximate estimate based on the checkpoint sizes.
+6. Load the mapped multimodal base architecture, its `AutoProcessor` and tokenizer, attach the adapter with PEFT, and switch the model to evaluation mode.
+7. Run a short text-generation check. The API reports `ready` only if it gets non-empty output.
 
-## What remains runtime-dependent
+I use `AutoModelForMultimodalLM`, not `AutoModelForCausalLM`, because the repository config declares `Qwen3_5ForConditionalGeneration`. The [Transformers Qwen3.5 guide](https://huggingface.co/docs/transformers/main/model_doc/qwen3_5) distinguishes the text-only `Qwen3_5ForCausalLM` from the conditional-generation architecture used with a processor. At runtime I check the installed mapping instead of assuming that every Transformers version supports it. For the adapter attachment, I follow the PEFT [model API](https://huggingface.co/docs/peft/main/package_reference/peft_model) and check the installed PEFT mapping before loading weights.
 
-This project build did not install PyTorch, Transformers, or PEFT, download either model checkpoint, start the API, or run inference. Therefore these are **not** claimed as verified here: the installed runtime version combination on the user's machine, processor compatibility in that environment, adapter attachment against downloaded weights, RAM/VRAM needs, and inference success. The loader surfaces incompatibility, network, and insufficient-memory errors rather than substituting another model. Cancellation is cooperative: an active Hub download or framework load step may finish before cancellation is observed.
+## What I have and have not verified at runtime
 
-The checkpoint-based memory value is a rough estimate, not a complete hardware recommendation. Runtime status reports actual device, library versions, observed memory, and loaded files only after a successful load.
+I did not install PyTorch, Transformers, or PEFT, download either checkpoint, start the API, or run model inference while preparing this public repository. I therefore do not claim that a particular runtime version combination, processor, adapter attachment, or hardware setup has loaded successfully on my machine. The app reports the actual device, available memory, library versions, and loaded files only after a successful load.
 
-## Safety and evaluation
+The memory figure is an estimate based on published checkpoint sizes, not a hardware guarantee. The loader surfaces network, architecture, PEFT, processor, and insufficient-memory errors; it does not substitute another model. Cancellation is checked between phases. A download or framework load already in progress may finish before cancellation takes effect.
 
-The repository name includes “diagnosis” but that is not evidence of clinical validity. This is an experimental research model, not a validated medical diagnostic system. The reported 33% science win rate is a model-card claim, not a medical accuracy score or a guaranteed outcome.
+The repository name contains “diagnosis,” but that does not establish clinical validity. I describe this as experimental research software, not as a validated medical diagnostic system. My published-result and independent-evaluation limits are in [my evaluation record](../research/EVALUATION.md).
